@@ -87,6 +87,8 @@ stripe listen --forward-to localhost:3001/api/webhooks/stripe --api-key "$STRIPE
 
 Copy the webhook signing secret into `STRIPE_WEBHOOK_SECRET` in `.env.local`.
 
+Webhook payloads follow the API version of your Stripe account or endpoint, not the one the code pins. The code expects the version set in [`src/lib/stripe.ts`](src/lib/stripe.ts), so use it for your webhook endpoint (and upgrade an older account default in the Stripe Dashboard).
+
 ### Mailtrap (optional locally — no ngrok needed)
 
 Set `MAILTRAP_WEBHOOK_SECRET` in `.env.local`, then simulate an event:
@@ -165,7 +167,7 @@ Schema changes: edit `supabase/migrations/`, then `pnpm db:reset`. The `drizzle/
 
 1. Run `supabase/migrations/` SQL on production Postgres (or link hosted Supabase)
 2. Set the env vars from `.env.example`. On Vercel, `NEXT_PUBLIC_APP_URL` can stay unset: it defaults to the project's production domain, so links from preview deployments also point there
-3. Stripe → Webhooks → `https://YOUR_APP/api/webhooks/stripe`
+3. Stripe → Webhooks → `https://YOUR_APP/api/webhooks/stripe`, with the API version from [`src/lib/stripe.ts`](src/lib/stripe.ts)
 4. Mailtrap → Webhooks → `https://YOUR_APP/api/webhooks/mailtrap`
 5. Supabase → Auth → Hooks → Send Email → `https://YOUR_APP/api/auth/send-email`
 6. Paste Mailtrap template UUIDs and verify sending domain
