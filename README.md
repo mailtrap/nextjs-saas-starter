@@ -114,7 +114,7 @@ Full list: [`.env.example`](.env.example)
 
 ```bash
 MAILTRAP_SANDBOX=true
-MAILTRAP_ACCOUNT_ID=12345           # optional, silences SDK warning
+MAILTRAP_ACCOUNT_ID=12345           # optional, not needed for sending
 MAILTRAP_TEST_INBOX_ID=123456       # Email Testing → inbox settings
 MAILTRAP_WEBHOOK_SECRET=your-secret # local: any string; match in Mailtrap dashboard for prod
 ```
