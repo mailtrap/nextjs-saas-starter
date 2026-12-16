@@ -1,0 +1,27 @@
+src/lib/utils.ts
+  s_803c734e9b08a2::t_e7ef250e7cb94b 9-12,14-20
+README.md
+  s_803c734e9b08a2::t_b9224571aed4ac 167
+  s_803c734e9b08a2::t_c86d5f34329834 7
+  s_803c734e9b08a2::t_2e7e91bd46d6bd 104
+src/lib/utils.test.ts
+  s_803c734e9b08a2::t_c65180ece1172f 1-26
+.env.example
+  s_803c734e9b08a2::t_206a7432a78a33 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f4013fe7d7b918a30e7392f178cd126583b8f41",
+  "prompts": {},
+  "sessions": {
+    "s_803c734e9b08a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f1944ef-5cac-463d-a630-af5caafa9683",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcin Klocek <marcin.klocek@railsware.com>"
+    }
+  }
+}
