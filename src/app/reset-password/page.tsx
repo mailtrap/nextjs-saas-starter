@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { requestPasswordReset, updatePassword } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +11,7 @@ import { Label } from "@/components/ui/label";
 
 /** Password reset request and new-password forms. */
 export default function ResetPasswordPage() {
+  const router = useRouter();
   const [message, setMessage] = useState<string | null>(null);
 
   return (
@@ -46,7 +48,7 @@ export default function ResetPasswordPage() {
           <form
             action={async (fd) => {
               const r = await updatePassword(fd);
-              if (r?.success) window.location.href = "/dashboard";
+              if (r?.success) router.push("/dashboard");
               if (r?.error) setMessage(r.error);
             }}
             className="space-y-4"

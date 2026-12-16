@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   changePassword,
@@ -24,10 +24,6 @@ export function SettingsForm({ email, fullName }: Props) {
   const [name, setName] = useState(fullName);
   const [msg, setMsg] = useState<string | null>(null);
   const [msgTone, setMsgTone] = useState<"success" | "error">("success");
-
-  useEffect(() => {
-    setName(fullName);
-  }, [fullName]);
 
   function notify(text: string, tone: "success" | "error" = "success") {
     setMsg(text);
