@@ -63,7 +63,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (path.startsWith("/admin") && user?.email && !isAdminEmail(user.email)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/dashboard", request.nextUrl));
   }
 
   return supabaseResponse;

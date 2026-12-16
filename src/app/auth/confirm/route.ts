@@ -1,11 +1,23 @@
 import { NextResponse } from "next/server";
 import { ensureProfile } from "@/actions/auth";
 import { createClient } from "@/lib/supabase/server";
-import { safeRedirect } from "@/lib/utils";
+import { getAppUrl, safeRedirect } from "@/lib/utils";
+
+/** Reduces an absolute redirect URL to its path so users always land on the app's own URL. */
+function toPath(redirect: string | null): string | null {
+  if (!redirect) return null;
+  try {
+    const url = new URL(redirect);
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return redirect;
+  }
+}
 
 /** Verifies magic-link and recovery OTP tokens and redirects to the app. */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getAppUrl();
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type");
   const redirect = searchParams.get("redirect");
@@ -16,14 +28,7 @@ export async function GET(request: Request) {
         ? "/reset-password"
         : "/dashboard";
 
-  let destination = `${origin}${safeRedirect(redirect, fallback)}`;
-  if (redirect) {
-    try {
-      destination = new URL(redirect).toString();
-    } catch {
-      destination = `${origin}${safeRedirect(redirect, fallback)}`;
-    }
-  }
+  const destination = `${origin}${safeRedirect(toPath(redirect), fallback)}`;
 
   if (token_hash && type) {
     const supabase = await createClient();
