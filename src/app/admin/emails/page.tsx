@@ -1,8 +1,11 @@
 import { desc } from "drizzle-orm";
-
-export const dynamic = "force-dynamic";
+import type { Metadata } from "next";
 import { db } from "@/db";
 import { emailEvents } from "@/db/schema";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Email logs" };
 
 /** Admin view of Mailtrap webhook email events. */
 export default async function AdminEmailsPage() {

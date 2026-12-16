@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
@@ -6,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { SettingsForm } from "./settings-form";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Settings" };
 
 /** User profile, email, password, and account deletion settings. */
 export default async function SettingsPage({

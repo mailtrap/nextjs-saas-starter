@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BillingPortalButton } from "@/components/billing-portal-button";
@@ -10,6 +11,8 @@ import { createClient } from "@/lib/supabase/server";
 import { syncSubscriptionFromStripe } from "@/lib/stripe-webhooks";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Dashboard" };
 
 /** Shows account status, current plan, and link to Stripe billing portal. */
 export default async function DashboardPage({

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useTransition } from "react";
+import { Loader2 } from "lucide-react";
 import { changePlan } from "@/actions/billing";
 import { isPlanDowngrade, PLANS, type PlanKey } from "@/config/plans";
 import { Button } from "@/components/ui/button";
@@ -46,18 +47,25 @@ function PlanButton({ planKey, currentPlan, label, variant }: PlanButtonProps) {
         className="w-full"
         variant={variant}
         disabled={pending}
+        aria-busy={pending}
         onClick={onClick}
       >
-        {pending ? "Please wait…" : label}
+        {pending && (
+          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden />
+        )}
+        {label}
       </Button>
 
       {isDowngrade ? (
         <dialog
           ref={dialogRef}
+          aria-labelledby={`downgrade-${planKey}-title`}
           className="w-full max-w-md rounded-lg border border-border bg-background p-6 shadow-lg backdrop:bg-black/50"
           onClose={() => dialogRef.current?.close()}
         >
-          <h3 className="text-lg font-semibold">Confirm plan downgrade</h3>
+          <h2 id={`downgrade-${planKey}-title`} className="text-lg font-semibold">
+            Confirm plan downgrade
+          </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Are you sure you want to proceed with plan downgrade from{" "}
             <span className="font-medium text-foreground">{PLANS[currentPlan].name}</span> to{" "}
@@ -100,7 +108,9 @@ export function PricingCardsClient({ currentPlan }: Props) {
         return (
           <Card key={key} className="flex h-full flex-col">
             <CardHeader>
-              <CardTitle className="text-xl">{plan.name}</CardTitle>
+              <CardTitle as="h3" className="text-xl">
+                {plan.name}
+              </CardTitle>
               <p className="text-3xl font-bold">
                 ${plan.price}
                 {plan.price > 0 && (
@@ -112,7 +122,10 @@ export function PricingCardsClient({ currentPlan }: Props) {
             <CardContent className="flex flex-1 flex-col gap-4">
               <ul className="space-y-2 text-sm">
                 {plan.features.map((f) => (
-                  <li key={f}>• {f}</li>
+                  <li key={f}>
+                    <span aria-hidden>• </span>
+                    {f}
+                  </li>
                 ))}
               </ul>
               <div className="mt-auto">

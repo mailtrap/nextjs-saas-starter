@@ -18,8 +18,13 @@ export function CopyInviteButton({ inviteUrl }: Props) {
   }
 
   return (
-    <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
-      {copied ? "Copied" : "Copy link"}
-    </Button>
+    <>
+      <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
+        {copied ? "Copied" : "Copy link"}
+      </Button>
+      <span role="status" className="sr-only">
+        {copied ? "Invite link copied" : ""}
+      </span>
+    </>
   );
 }
