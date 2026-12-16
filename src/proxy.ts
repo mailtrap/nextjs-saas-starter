@@ -5,7 +5,7 @@ import { isAdminEmail, isSupabaseConfigured } from "@/lib/utils";
 const protectedPaths = ["/dashboard", "/settings", "/team", "/admin"];
 
 /** Refreshes Supabase session cookies and guards protected and admin routes. */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isProtected = protectedPaths.some((p) => path.startsWith(p));
 
