@@ -1,0 +1,21 @@
+package.json
+  s_803c734e9b08a2::t_82b89158436031 29
+pnpm-lock.yaml
+  s_803c734e9b08a2::t_1d0301cbf2d974 22,24-25,1540-1542,1544-1546,1548-1549,1551-1553,1555-1557,1564-1566,1568-1575,5458,5462,5466,5468,5472,5474,5477,5479,5482,5487,5489-5495,6464-6465,6489,6500,6504,6511,6515,6526
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d58cff8de6f3315c36e1d8599adde276757becd3",
+  "prompts": {},
+  "sessions": {
+    "s_803c734e9b08a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f1944ef-5cac-463d-a630-af5caafa9683",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcin Klocek <marcin.klocek@railsware.com>"
+    }
+  }
+}
