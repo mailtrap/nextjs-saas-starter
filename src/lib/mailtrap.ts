@@ -43,7 +43,8 @@ function getClient(): MailtrapClient {
     client = new MailtrapClient({
       token,
       accountId: getAccountId(),
-      testInboxId: isMailtrapSandbox() ? getTestInboxId() : undefined,
+      sandbox: isMailtrapSandbox(),
+      sandboxId: isMailtrapSandbox() ? getTestInboxId() : undefined,
     });
   }
   return client;
@@ -81,7 +82,7 @@ async function attemptSend(
   const mailtrap = getClient();
   if (isMailtrapSandbox()) {
     // Sandbox API rejects category together with template_uuid.
-    return mailtrap.testing.send(baseMail);
+    return mailtrap.send(baseMail);
   }
   return mailtrap.send({ ...baseMail, category });
 }

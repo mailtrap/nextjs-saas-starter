@@ -5,7 +5,7 @@ import { isAdminEmail, isSupabaseConfigured } from "@/lib/utils";
 const protectedPaths = ["/dashboard", "/settings", "/team", "/admin"];
 
 /** Refreshes Supabase session cookies and guards protected and admin routes. */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isProtected = protectedPaths.some((p) => path.startsWith(p));
 
@@ -29,11 +29,18 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) {
+        setAll(
+          cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[],
+          headers: Record<string, string>,
+        ) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options),
+          );
+          // Keeps CDNs from caching a response that carries a session cookie.
+          Object.entries(headers).forEach(([key, value]) =>
+            supabaseResponse.headers.set(key, value),
           );
         },
       },
@@ -56,7 +63,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (path.startsWith("/admin") && user?.email && !isAdminEmail(user.email)) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/dashboard", request.nextUrl));
   }
 
   return supabaseResponse;

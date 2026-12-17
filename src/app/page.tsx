@@ -32,7 +32,7 @@ export default function HomePage() {
           Ship your SaaS faster with Mailtrap email
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Next.js 15, Supabase, Stripe, and Mailtrap — wired for learners and weekend builders.
+          Next.js 16, Supabase, Stripe, and Mailtrap — wired for learners and weekend builders.
           Drop in your product logic within an hour.
         </p>
         <div className="mt-8 flex justify-center gap-4">
