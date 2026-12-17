@@ -1,0 +1,35 @@
+README.md
+  s_803c734e9b08a2::t_794cd95afe2318 90-91,170
+src/app/invite/[token]/invite-accept-card.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 18-19,29,48
+src/app/team/team-invite-form.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 62
+src/app/login/page.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 15-16,27-29,32,65
+  s_803c734e9b08a2::t_e2072a1a86aaec 30-31
+src/app/signup/page.tsx
+  s_803c734e9b08a2::t_e2072a1a86aaec 30-31
+  s_803c734e9b08a2::t_051c05d03dc12f 15-16,27-29,32,70
+src/app/magic-link/page.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 15-16,24,49-53,56
+src/app/reset-password/page.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 16-17,30,48-52,66-69
+src/components/billing-portal-button.tsx
+  s_803c734e9b08a2::t_051c05d03dc12f 10-11,21,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "10ae6240d455c753d863c005293a04ba634ed534",
+  "prompts": {},
+  "sessions": {
+    "s_803c734e9b08a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f1944ef-5cac-463d-a630-af5caafa9683",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcin Klocek <marcin.klocek@railsware.com>"
+    }
+  }
+}
