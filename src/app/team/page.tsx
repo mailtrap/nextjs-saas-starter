@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { getTeamRoster } from "@/actions/org";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CopyInviteButton } from "./copy-invite-button";
 import { TeamInviteForm } from "./team-invite-form";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Team" };
 
 function formatInviteDate(date: Date): string {
   return new Intl.DateTimeFormat("en-US", {

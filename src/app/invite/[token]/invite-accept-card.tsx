@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { acceptInvite } from "@/actions/org";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type Props = {
@@ -15,18 +15,18 @@ type Props = {
 /** Client form to accept a pending team invite. */
 export function InviteAcceptCard({ token, orgName }: Props) {
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  // A new key per result re-inserts the message, so a repeated one is announced again.
+  const [resultKey, setResultKey] = useState(0);
   const router = useRouter();
   const redirectPath = `/invite/${token}`;
   const authQuery = `?redirect=${encodeURIComponent(redirectPath)}`;
 
   async function handleSubmit() {
     setError(null);
-    setLoading(true);
     const result = await acceptInvite(token);
-    setLoading(false);
     if (result?.error) {
       setError(result.error);
+      setResultKey((k) => k + 1);
       return;
     }
     router.refresh();
@@ -37,17 +37,19 @@ export function InviteAcceptCard({ token, orgName }: Props) {
     <div className="mx-auto max-w-md px-4 py-16">
       <Card>
         <CardHeader>
-          <CardTitle>Accept team invite</CardTitle>
+          <CardTitle as="h1">Accept team invite</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
             You have been invited to join <strong>{orgName}</strong>.
           </p>
           <form action={handleSubmit}>
-            {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Joining…" : "Join organization"}
-            </Button>
+            {error && (
+              <p key={resultKey} role="alert" className="mb-3 text-sm text-red-600">
+                {error}
+              </p>
+            )}
+            <SubmitButton className="w-full">Join organization</SubmitButton>
           </form>
           <p className="text-center text-sm text-muted-foreground">
             <Link href={`/login${authQuery}`} className="underline">

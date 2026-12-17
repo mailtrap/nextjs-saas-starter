@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -5,6 +6,8 @@ import { orgInvites, organizations } from "@/db/schema";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InviteAcceptCard } from "./invite-accept-card";
+
+export const metadata: Metadata = { title: "Team invite" };
 
 /** Page for accepting an organization invite via token link. */
 export default async function InvitePage({
@@ -30,7 +33,7 @@ export default async function InvitePage({
       <div className="mx-auto max-w-md px-4 py-16">
         <Card>
           <CardHeader>
-            <CardTitle>Invite unavailable</CardTitle>
+            <CardTitle as="h1">Invite unavailable</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">

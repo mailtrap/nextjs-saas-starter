@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { inviteMember } from "@/actions/org";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +20,8 @@ type InviteResult = {
 export function TeamInviteForm() {
   const router = useRouter();
   const [result, setResult] = useState<InviteResult | null>(null);
+  // A new key per result re-inserts the status text, so a repeated message is announced again.
+  const [resultKey, setResultKey] = useState(0);
 
   return (
     <Card>
@@ -36,6 +38,7 @@ export function TeamInviteForm() {
           action={async (fd) => {
             const r = await inviteMember(fd);
             setResult(r);
+            setResultKey((k) => k + 1);
             if (r?.success) {
               router.refresh();
             }
@@ -44,23 +47,41 @@ export function TeamInviteForm() {
         >
           <div className="space-y-2">
             <Label htmlFor="email">Email address</Label>
-            <Input id="email" name="email" type="email" required />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="off"
+              spellCheck={false}
+              required
+            />
           </div>
-          <Button type="submit">Send invite</Button>
+          <SubmitButton>Send invite</SubmitButton>
         </form>
-        {result?.error && <p className="mt-4 text-sm text-red-600">{result.error}</p>}
+        {result?.error && (
+          <p key={resultKey} role="alert" className="mt-4 text-sm text-red-600">
+            {result.error}
+          </p>
+        )}
+        <div role="status">
+          {result?.success && (
+            <div key={resultKey}>
+              <p className="mt-4 text-sm text-green-700">Invite created</p>
+              {result.emailWarning && (
+                <p className="mt-3 text-sm text-amber-600">{result.emailWarning}</p>
+              )}
+            </div>
+          )}
+        </div>
         {result?.success && (
-          <div className="mt-4 space-y-3">
-            <p className="text-sm text-green-700">Invite created</p>
-            {result.emailWarning && (
-              <p className="text-sm text-amber-600">{result.emailWarning}</p>
-            )}
+          <div className="mt-3 space-y-3">
             {result.inviteUrl && (
               <div className="flex items-center gap-2">
                 <Input
                   readOnly
                   value={result.inviteUrl}
-                  className="font-mono text-xs"
+                  aria-label="Invite link"
+                  className="font-mono text-xs sm:text-xs"
                 />
                 <CopyInviteButton inviteUrl={result.inviteUrl} />
               </div>

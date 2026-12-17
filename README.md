@@ -4,7 +4,7 @@ Blank-slate Next.js SaaS scaffolding with **Mailtrap** as the email layer, **Sup
 
 For learners, indie hackers, and juniors — not production-grade multi-tenant SaaS.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmailtrap%2Fnextjs-saas-starter&env=NEXT_PUBLIC_APP_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,DATABASE_URL,SEND_EMAIL_HOOK_SECRET,STRIPE_SECRET_KEY,STRIPE_WEBHOOK_SECRET,STRIPE_PRICE_PRO,STRIPE_PRICE_TEAM,MAILTRAP_API_TOKEN,MAILTRAP_WEBHOOK_SECRET,MAILTRAP_FROM_EMAIL,MAILTRAP_FROM_NAME,MAILTRAP_TPL_WELCOME,MAILTRAP_TPL_MAGIC_LINK,MAILTRAP_TPL_RESET_PASSWORD,MAILTRAP_TPL_TEAM_INVITE,MAILTRAP_TPL_PAYMENT_RECEIPT,MAILTRAP_TPL_DUNNING,MAILTRAP_TPL_CANCELLATION,MAILTRAP_TPL_PLAN_CHANGE,ADMIN_EMAILS&project-name=nextjs-saas-starter)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmailtrap%2Fnextjs-saas-starter&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,DATABASE_URL,SEND_EMAIL_HOOK_SECRET,STRIPE_SECRET_KEY,STRIPE_WEBHOOK_SECRET,STRIPE_PRICE_PRO,STRIPE_PRICE_TEAM,MAILTRAP_API_TOKEN,MAILTRAP_WEBHOOK_SECRET,MAILTRAP_FROM_EMAIL,MAILTRAP_FROM_NAME,MAILTRAP_TPL_WELCOME,MAILTRAP_TPL_MAGIC_LINK,MAILTRAP_TPL_RESET_PASSWORD,MAILTRAP_TPL_TEAM_INVITE,MAILTRAP_TPL_PAYMENT_RECEIPT,MAILTRAP_TPL_DUNNING,MAILTRAP_TPL_CANCELLATION,MAILTRAP_TPL_PLAN_CHANGE,ADMIN_EMAILS&project-name=nextjs-saas-starter)
 
 ## Prerequisites
 
@@ -87,6 +87,8 @@ stripe listen --forward-to localhost:3001/api/webhooks/stripe --api-key "$STRIPE
 
 Copy the webhook signing secret into `STRIPE_WEBHOOK_SECRET` in `.env.local`.
 
+Webhook payloads follow the API version of your Stripe account or endpoint, not the one the code pins. The code expects the version set in [`src/lib/stripe.ts`](src/lib/stripe.ts), so use it for your webhook endpoint (and upgrade an older account default in the Stripe Dashboard).
+
 ### Mailtrap (optional locally — no ngrok needed)
 
 Set `MAILTRAP_WEBHOOK_SECRET` in `.env.local`, then simulate an event:
@@ -101,7 +103,7 @@ Refresh `/admin/emails` to see the test event. In production, point Mailtrap web
 
 | Group | What you need |
 |-------|----------------|
-| **App** | `NEXT_PUBLIC_APP_URL` — dev port, redirects, Supabase hook (`pnpm sync:env` after changes) |
+| **App** | `NEXT_PUBLIC_APP_URL` — dev port, redirects, Supabase hook (`pnpm sync:env` after changes). Optional on Vercel: defaults to the project's production domain |
 | **Supabase** | 4 vars — auto-filled by `pnpm db:setup` locally |
 | **Stripe** | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO`, `STRIPE_PRICE_TEAM` |
 | **Mailtrap** | API token, sandbox flag + inbox ID, from address, 8 template UUIDs, webhook secret |
@@ -164,8 +166,8 @@ Schema changes: edit `supabase/migrations/`, then `pnpm db:reset`. The `drizzle/
 ## Post-deploy checklist
 
 1. Run `supabase/migrations/` SQL on production Postgres (or link hosted Supabase)
-2. Set all env vars from `.env.example`
-3. Stripe → Webhooks → `https://YOUR_APP/api/webhooks/stripe`
+2. Set the env vars from `.env.example`. On Vercel, `NEXT_PUBLIC_APP_URL` can stay unset: it defaults to the project's production domain, so links from preview deployments also point there
+3. Stripe → Webhooks → `https://YOUR_APP/api/webhooks/stripe`, with the API version from [`src/lib/stripe.ts`](src/lib/stripe.ts)
 4. Mailtrap → Webhooks → `https://YOUR_APP/api/webhooks/mailtrap`
 5. Supabase → Auth → Hooks → Send Email → `https://YOUR_APP/api/auth/send-email`
 6. Paste Mailtrap template UUIDs and verify sending domain

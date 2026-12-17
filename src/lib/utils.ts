@@ -6,9 +6,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Returns the public app URL from env or localhost default. */
+/**
+ * Returns the public app URL without a trailing slash: NEXT_PUBLIC_APP_URL, else the
+ * production domain Vercel provides, else the local default.
+ */
 export function getAppUrl(): string {
-  return process.env.NEXT_PUBLIC_APP_URL ?? "http://127.0.0.1:3000";
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelHost) return `https://${vercelHost}`;
+
+  return "http://127.0.0.1:3000";
 }
 
 /** Returns a same-origin path for post-auth redirects, blocking open redirects. */
